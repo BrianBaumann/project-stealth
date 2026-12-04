@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Stealth Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Same look as the privacy page (privacy.html): the game's dark teal menu with gold, white reading ground. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1419);--ink:light-dark(#10181d,#e8eef1);--soft:light-dark(#4a5961,#a9b8bf);--rule:light-dark(#dbe3e7,#22323a);--panel:light-dark(#f3f7f8,#111e25);--gold:#f9c733;--goldink:light-dark(#8a6400,#f9c733);--teal:#122029}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto}
+header{background:linear-gradient(180deg,#122029,#05090d);color:#e8eef1}
+h1{font:700 clamp(32px,6vw,48px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h1 span{color:var(--gold)}
+.lede{font-size:clamp(18px,2.4vw,21px);line-height:1.45;margin:0;max-width:34em}
+.mail{display:inline-block;margin-top:22px;background:var(--gold);color:#221602;font-weight:600;text-decoration:none;padding:12px 22px;border-radius:999px}
+.mail:hover{filter:brightness(1.05)}
+.meta{color:#a9b8bf;font-size:14px;margin:14px 0 0}
+h2{font:700 24px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:36px 0 10px}
+section:first-child h2{margin-top:0}
+h3{font:600 17px/1.35 Inter,sans-serif;margin:22px 0 6px}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:1.2em}
+li{margin:6px 0}
+a{color:var(--goldink)}
+.path{font-weight:600;white-space:nowrap}
+.note{background:var(--panel);border-left:3px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;margin:16px 0}
+footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Project Stealth <span>support</span></h1>
+    <p class="lede">Stuck on a level, found a bug, or have an idea? Send an email. Every message gets read.</p>
+    <a class="mail" href="mailto:SUPPORT_EMAIL?subject=Project%20Stealth">Email SUPPORT_EMAIL</a>
+    <p class="meta">Please write in English. Replies usually come within a few days.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <section>
+      <h2>Reporting a bug</h2>
+      <p>These details help a lot.</p>
+      <ul>
+        <li>Your iPhone model and iOS version.</li>
+        <li>The level you were playing.</li>
+        <li>What happened, and what you expected to happen.</li>
+        <li>A screenshot or screen recording, if you have one.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Common questions</h2>
+
+      <h3>How do I play?</h3>
+      <p>Drag on the lower half of the screen to sneak. Drag past the edge of the circle to run. Running is faster, but nearby guards hear it. Guards can see anything in the light in front of them. Sneak up behind a guard to knock him out. Grab the loot and get back to the exit.</p>
+
+      <h3>A level is too hard.</h3>
+      <p>Try Relaxed in <span class="path">Settings › Difficulty</span>. Guards take longer to catch you and see a little less far. Levels on Relaxed give up to two stars. The third star needs Normal.</p>
+
+      <h3>What is the hideout?</h3>
+      <p>It's your home between heists. Tap the house button at the top left of the levels menu. Spend your money there on trophies from the places you've robbed, furniture, and outfits. Outfits are worn in every level.</p>
+
+      <h3>How do I move my progress to a new iPhone?</h3>
+      <p>Your progress is backed up to your own iCloud account. Sign in to the same iCloud account on the new iPhone and open the game. Your progress comes back. Settings stay on each iPhone.</p>
+
+      <h3>How do I start over?</h3>
+      <p>Open <span class="path">Settings › Reset saved progress</span>. This clears your money, stars and purchases on the iPhone and in the iCloud backup. It can't be undone.</p>
+
+      <h3>Is there sound?</h3>
+      <p>Not yet. Music and sound effects are coming in a later update.</p>
+
+      <h3>Does the game collect my data?</h3>
+      <p>No. There are no accounts, ads, analytics or tracking. Read the <a href="privacy.html">privacy policy</a> for the details.</p>
+    </section>
+
+    <div class="note">Project Stealth is made by one person. Thanks for playing, and for helping make it better.</div>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap"><a href="./">Project Stealth</a>, a stealth game for iPhone. <a href="privacy.html">Privacy policy</a>.</div>
+</footer>
+</body>
+</html>

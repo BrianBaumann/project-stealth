@@ -3,106 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project Stealth Privacy</title>
+<title>Project Stealth</title>
+<meta name="description" content="A calm, top-down stealth game for iPhone. Sneak in, grab the loot, and get out without being seen.">
+<link rel="icon" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE formal document: calm, short, plain
-   IDEA the game's menu screen: dark teal, gold
-   PICTURE an at-a-glance ledger of what is kept, where, and who can see it
-   COLOUR night teal ground for the head, white reading ground, gold accent
-   TYPE Inter Tight 700 + Inter */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1419);--ink:light-dark(#10181d,#e8eef1);--soft:light-dark(#4a5961,#a9b8bf);--rule:light-dark(#dbe3e7,#22323a);--panel:light-dark(#f3f7f8,#111e25);--gold:#f9c733;--goldink:light-dark(#8a6400,#f9c733);--teal:#122029}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* The game's front page. Same look as privacy.html and support.html: the menu's dark teal with gold. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1419);--ink:light-dark(#10181d,#e8eef1);--soft:light-dark(#4a5961,#a9b8bf);--rule:light-dark(#dbe3e7,#22323a);--panel:light-dark(#f3f7f8,#111e25);--gold:#f9c733;--goldink:light-dark(#8a6400,#f9c733)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:760px;margin:0 auto}
-header{background:linear-gradient(180deg,#122029,#05090d);color:#e8eef1}
-h1{font:700 clamp(32px,6vw,48px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
-h1 span{color:var(--gold)}
-.lede{font-size:clamp(18px,2.4vw,21px);line-height:1.45;margin:0;max-width:34em}
-.meta{color:#a9b8bf;font-size:14px;margin:18px 0 0}
-.ledger{margin-top:clamp(24px,4vw,36px);border:1px solid #2a3d47;border-radius:12px;overflow:hidden;background:#0b151b}
-.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;padding:14px 18px;border-top:1px solid #1f2f37}
-.row:first-child{border-top:0;color:#a9b8bf;font-size:13px;font-weight:600;padding-block:10px}
-.row b{font-weight:600}
-.row .no{color:#7fd3a0}
-.row .gold{color:var(--gold)}
-h2{font:700 24px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:36px 0 10px}
-section:first-child h2{margin-top:0}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:960px;margin:0 auto}
+header{background:linear-gradient(180deg,#122029,#05090d);color:#e8eef1;text-align:center}
+.icon{width:112px;height:112px;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:block;margin:0 auto 22px}
+h1{font:700 clamp(38px,7vw,60px)/1.02 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.tag{font:700 clamp(19px,2.8vw,24px)/1.3 "Inter Tight",Inter,sans-serif;color:var(--gold);margin:0 0 18px}
+.lede{font-size:clamp(17px,2.2vw,19px);line-height:1.5;margin:0 auto;max-width:34em;color:#c9d5da}
+.soon{display:inline-block;margin-top:26px;border:1px solid #3a4f5a;color:#e8eef1;font-weight:600;font-size:15px;padding:10px 20px;border-radius:999px}
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(5vw,16px) 8px;margin-top:8px;scrollbar-width:thin}
+.shots img{flex:0 0 auto;width:clamp(200px,26vw,260px);aspect-ratio:600/1304;height:auto;border-radius:22px;scroll-snap-align:center;box-shadow:0 12px 28px rgba(0,0,0,.5);background:#0b151b}
+@media(min-width:1180px){.shots{justify-content:center}}
+h2{font:700 26px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--panel);border-radius:14px;padding:18px 20px;border-top:3px solid var(--gold)}
+.card h3{font:600 17px/1.35 Inter,sans-serif;margin:0 0 6px}
+.card p{margin:0;color:var(--soft)}
 p{margin:0 0 12px}
-ul{margin:0 0 12px;padding-left:1.2em}
-li{margin:6px 0}
-.path{font-weight:600;white-space:nowrap}
-.note{background:var(--panel);border-left:3px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;margin:16px 0}
+a{color:var(--goldink)}
 footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:2px;padding:12px 16px}.row:first-child{display:none}.row span:not(:first-child){font-size:14.5px;color:#a9b8bf}.row span[data-l]::before{content:attr(data-l) ": ";color:#7a8b93}}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+footer nav{display:flex;gap:18px}
 </style>
 </head>
 <body>
-<header class="band">
-  <div class="wrap">
-    <h1>Project Stealth <span>privacy policy</span></h1>
-    <p class="lede">Project Stealth collects no personal data. No accounts, no ads, no analytics, no tracking.</p>
-    <p class="meta">Effective 2 December 2026</p>
-    <div class="ledger" role="table" aria-label="What the game keeps">
-      <div class="row" role="row"><span role="columnheader">What</span><span role="columnheader">Where it's kept</span><span role="columnheader">Who can see it</span></div>
-      <div class="row" role="row"><span role="cell"><b>Progress</b>: money, stars, best hauls, levels played</span><span role="cell" data-l="Kept">Your iPhone, and a backup in your iCloud</span><span role="cell" data-l="Seen by">Only you</span></div>
-      <div class="row" role="row"><span role="cell"><b>Settings</b> and tips seen</span><span role="cell" data-l="Kept">Your iPhone only</span><span role="cell" data-l="Seen by">Only you</span></div>
-      <div class="row" role="row"><span role="cell"><b>Personal information</b>: name, email, location, identifiers</span><span role="cell" class="no" data-l="Kept">Never collected</span><span role="cell" class="no" data-l="Seen by">No one</span></div>
+<header>
+  <div class="band" style="padding-bottom:0">
+    <div class="wrap">
+      <img class="icon" src="images/icon.png" alt="The Project Stealth icon. A masked thief peeks over a gold money bag.">
+      <h1>Project Stealth</h1>
+      <p class="tag">Sneak in. Grab loot. Escape.</p>
+      <p class="lede">A calm, top-down stealth game for iPhone. Slip past guards, cameras and lasers in 15 heists, from a corner bakery to the bank's main vault. No timers and no ads. Just patient stealth.</p>
+      <span class="soon">Coming soon to the App Store</span>
     </div>
   </div>
+  <div class="shots" role="list" aria-label="Screenshots">
+    <img role="listitem" src="images/shot-1-stay-out-of-sight.jpg" alt="Stay out of sight. The thief hides behind a pillar while two guards look the other way." loading="lazy">
+    <img role="listitem" src="images/shot-2-crack-the-safe.jpg" alt="Crack the safe. The thief works on a safe while a knocked-out guard sleeps nearby." loading="lazy">
+    <img role="listitem" src="images/shot-3-escape-the-lockdown.jpg" alt="Escape the lockdown. Red alarm lights fill the bank as guards search for the thief." loading="lazy">
+    <img role="listitem" src="images/shot-4-sneak-up-behind-them.jpg" alt="Sneak up behind them. The thief creeps up behind a guard in the grand hall." loading="lazy">
+    <img role="listitem" src="images/shot-5-grab-the-loot.jpg" alt="Grab the loot. The thief reaches for a bag of gold in the vault." loading="lazy">
+    <img role="listitem" src="images/shot-6-make-the-getaway.jpg" alt="Make the getaway. The thief runs for the door with the bag as guards give chase." loading="lazy">
+  </div>
+  <div style="height:clamp(32px,5vw,56px)"></div>
 </header>
 
 <main class="band">
   <div class="wrap">
-    <section>
-      <h2>What the game keeps</h2>
-      <ul>
-        <li><b>Your progress and settings, on your iPhone.</b> Money banked, best hauls, stars, which levels you've played and unlocked, which tips you've seen, and your settings. These are stored only on your device.</li>
-        <li><b>A backup of your progress in your own iCloud account.</b> If you're signed in to iCloud, your progress (not your settings) is also saved with Apple's iCloud key-value storage, so it comes back on a new iPhone or after reinstalling. It stays in your iCloud account, where the developer can't see it. Apple handles it under Apple's own privacy policy.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>What the game doesn't do</h2>
-      <ul>
-        <li>Collect your name, email, location, contacts, photos, or any identifier.</li>
-        <li>Show ads, use analytics, or track you across apps or websites.</li>
-        <li>Send anything to the developer or to any other server, apart from the iCloud backup above, which goes to Apple.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Removing your data</h2>
-      <ul>
-        <li>In the game, <span class="path">Settings › Reset saved progress</span> clears your progress on the iPhone and in the iCloud backup.</li>
-        <li>Deleting the app removes everything it stored on the iPhone.</li>
-        <li>The iCloud backup can also be removed in iOS <span class="path">Settings › your name › iCloud</span> › <span class="path">Manage Account Storage</span>.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Children</h2>
-      <p>The game collects no data from anyone, including children.</p>
-    </section>
-
-    <section>
-      <h2>Changes</h2>
-      <p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
-    </section>
-
-    <section>
-      <h2>Contact</h2>
-      <p>Project Stealth is made by Brian Baumann.</p>
-    </section>
+    <h2>How it plays</h2>
+    <div class="grid">
+      <div class="card"><h3>See what they see</h3><p>Every guard's view is shown as light on the floor. Walls block it. If they can't see you or hear you, you're safe.</p></div>
+      <div class="card"><h3>Sneak or run</h3><p>Sneaking is silent. Running is faster, but guards hear it and come to check.</p></div>
+      <div class="card"><h3>Three worlds</h3><p>Main Street's shops, a grand old mansion and the bank. Each level adds one new idea.</p></div>
+      <div class="card"><h3>Your hideout</h3><p>Spend your loot on trophies from the places you've robbed, furniture, and outfits to wear on every job.</p></div>
+    </div>
   </div>
 </main>
 
 <footer class="band">
-  <div class="wrap">Project Stealth, a stealth game for iPhone.</div>
+  <div class="wrap">
+    <span>Project Stealth is made by Brian Baumann.</span>
+    <nav><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></nav>
+  </div>
 </footer>
 </body>
 </html>
